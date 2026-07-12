@@ -28,10 +28,19 @@ person_emp_exp = st.number_input(
     value=2
 )
 
-person_home_ownership = st.selectbox(
+home_options = {
+    "Own House": 0,
+    "Mortgage (Home Loan)": 1,
+    "Rent": 2,
+    "Other": 3
+}
+
+home_selected = st.selectbox(
     "Home Ownership",
-    [0, 1, 2, 3]
+    list(home_options.keys())
 )
+
+person_home_ownership = home_options[home_selected]
 
 loan_amnt = st.number_input(
     "Loan Amount",
@@ -39,10 +48,21 @@ loan_amnt = st.number_input(
     value=10000
 )
 
-loan_intent = st.selectbox(
-    "Loan Intent",
-    [0, 1, 2, 3, 4, 5]
+loan_intent_options = {
+    "Debt Consolidation": 0,
+    "Education": 1,
+    "Home Improvement": 2,
+    "Medical": 3,
+    "Personal": 4,
+    "Business / Venture": 5
+}
+
+loan_intent_selected = st.selectbox(
+    "Loan Purpose",
+    list(loan_intent_options.keys())
 )
+
+loan_intent = loan_intent_options[loan_intent_selected]
 
 loan_int_rate = st.number_input(
     "Interest Rate",
